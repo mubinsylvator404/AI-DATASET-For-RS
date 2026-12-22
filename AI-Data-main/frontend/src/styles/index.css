@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --sunken: #eef0f9;
+  --ink: #12183a;
+  --muted: #59617f;
+  --line: #dfe3f0;
+  --primary: #2c37a3;
+  --primary-hover: #222b85;
+  --on-primary: #ffffff;
+  --accent: #1f6bff;
+  --lilac: #8f7ff0;
+  --tint: #e9ecff;
+  --good: #0b7a45;
+  --good-tint: #e2f5ea;
+  --warn: #8a5300;
+  --warn-tint: #fdf1dc;
+  --bad: #b3261e;
+  --bad-tint: #fdeae8;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c1023;
+  --surface: #161b36;
+  --sunken: #1f2546;
+  --ink: #eef0fb;
+  --muted: #a5adcd;
+  --line: #2c3460;
+  --primary: #a3adff;
+  --primary-hover: #bcc4ff;
+  --on-primary: #10163a;
+  --accent: #6ea2ff;
+  --lilac: #b3a7ff;
+  --tint: #262e5c;
+  --good: #6fdca2;
+  --good-tint: #15392b;
+  --warn: #f5c06a;
+  --warn-tint: #3b2d14;
+  --bad: #ff9c94;
+  --bad-tint: #43201f;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-lilac: var(--lilac);
+  --color-tint: var(--tint);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--bad-tint);
+  /* Inter has no Bangla letters, so Bangla text falls through to Hind Siliguri. */
+  --font-sans: "Inter Variable", "Hind Siliguri", system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(18 24 58 / 0.05), 0 10px 30px -14px rgb(18 24 58 / 0.18);
+}
+@layer base {
+  body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  button, [role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* Bangla letters are taller than Latin ones and need more room between lines. */
+  :lang(bn) { line-height: 1.7; }
+  h1:lang(bn), h2:lang(bn) { line-height: 1.4; }
+}
